@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frameset — 개인정보처리방침 / Privacy Policy</title>
+<style>
+  :root{
+    --ink:#131110; --surface:#1c1815; --hair:rgba(237,231,220,.12);
+    --bone:#ede7dc; --dim:#a79d8f; --faint:#70685c; --red:#ce4b41;
+    --serif:Georgia,"Times New Roman",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",Pretendard,sans-serif;
+    --mono:"SF Mono",Menlo,monospace;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--ink);color:var(--bone);font-family:var(--sans);
+    font-size:16px;line-height:1.75;padding:0 22px 100px;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:720px;margin:0 auto}
+  header{padding:64px 0 34px;border-bottom:1px solid var(--hair);margin-bottom:8px}
+  .wm{font-family:var(--serif);font-size:15px;letter-spacing:.34em;color:var(--bone);margin:0 0 18px}
+  .wm b{color:var(--red);font-weight:400}
+  h1{font-size:26px;font-weight:700;letter-spacing:-.01em;margin:0 0 10px;line-height:1.3}
+  .updated{font-family:var(--mono);font-size:12px;color:var(--faint);letter-spacing:.04em;margin:0}
+  .langnav{display:flex;gap:8px;margin:26px 0 0}
+  .langnav a{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--dim);text-decoration:none;border:1px solid var(--hair);border-radius:7px;padding:6px 13px}
+  .langnav a:hover{border-color:var(--red);color:var(--bone)}
+  section{padding:40px 0 0}
+  .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.24em;text-transform:uppercase;
+    color:var(--faint);margin:0 0 20px}
+  h2{font-size:15px;font-weight:700;margin:30px 0 8px;letter-spacing:.01em}
+  h2 .n{color:var(--red);font-family:var(--mono);font-size:12px;margin-right:9px}
+  p{margin:0 0 14px;color:var(--dim)}
+  p.lead{color:var(--bone)}
+  strong{color:var(--bone);font-weight:600}
+  ul{margin:0 0 14px;padding-left:2px;list-style:none}
+  li{color:var(--dim);padding:5px 0 5px 18px;position:relative}
+  li::before{content:"—";position:absolute;left:0;color:var(--faint)}
+  li strong{color:var(--bone)}
+  a.mail{color:var(--red);text-decoration:none}
+  a.mail:hover{text-decoration:underline}
+  .tablewrap{overflow-x:auto;margin:0 0 14px}
+  table{width:100%;border-collapse:collapse;font-size:14px;min-width:420px}
+  th{text-align:left;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);
+    font-weight:600;padding:10px 12px;border-bottom:1px solid var(--hair)}
+  td{padding:11px 12px;border-bottom:1px solid var(--hair);color:var(--dim);vertical-align:top}
+  td:first-child{color:var(--bone);white-space:nowrap}
+  .divider{height:1px;background:var(--hair);margin:52px 0 0}
+  footer{margin-top:40px;font-family:var(--mono);font-size:11px;color:var(--faint);letter-spacing:.06em}
+  @media (prefers-color-scheme: light){
+    :root{--ink:#f7f4ee;--surface:#fff;--hair:rgba(20,15,10,.12);
+      --bone:#221c15;--dim:#5c554b;--faint:#8a8175}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="wm">FRAME<b>SET</b></p>
+    <h1>개인정보처리방침<br>Privacy Policy</h1>
+    <p class="updated">최종 수정 / LAST UPDATED · 2026-07-02</p>
+    <nav class="langnav">
+      <a href="#ko">한국어</a>
+      <a href="#en">English</a>
+    </nav>
+  </header>
+
+  <section id="ko">
+    <p class="eyebrow">한국어</p>
+    <p class="lead"><strong>Frameset</strong>(이하 "앱")은 헬스 기구 사진으로 무게를 읽어 세트를 기록하는 앱입니다. 본 방침은 앱이 어떤 정보를 어떻게 처리하는지 설명합니다.</p>
+
+    <h2><span class="n">1</span>수집·처리하는 정보</h2>
+    <ul>
+      <li><strong>기구 사진</strong>: 무게를 읽기 위해 사용자가 촬영하거나 사진 보관함에서 선택한 사진이 AI 처리 서비스로 전송됩니다. 앱은 첫 스캔 전에 명시적 동의를 받습니다.</li>
+      <li><strong>운동 기록</strong>(운동 종류·무게·횟수·시각): <strong>기기에만 저장</strong>되며 외부로 전송되지 않습니다.</li>
+      <li><strong>익명 사용 통계</strong>(선택적): 스캔 시도/성공 등 기능 사용 이벤트. 개인 식별 정보를 포함하지 않습니다.</li>
+    </ul>
+    <p>계정, 이름, 이메일, 위치 정보는 수집하지 않습니다.</p>
+
+    <h2><span class="n">2</span>사진의 처리와 보관</h2>
+    <ul>
+      <li>사진은 무게 판독 목적으로만 <strong>OpenAI(GPT-4o)</strong>에 API 프록시(Rork/Vercel AI Gateway)를 경유해 전송됩니다.</li>
+      <li><strong>Frameset은 사진을 자체 서버에 저장하지 않습니다.</strong></li>
+      <li>OpenAI는 오남용 방지 목적으로 API 입력을 <strong>최대 30일간</strong> 보관할 수 있으며 이후 삭제됩니다(OpenAI API 데이터 정책 기준). 사진은 OpenAI 모델 학습에 사용되지 않습니다.</li>
+    </ul>
+
+    <h2><span class="n">3</span>제3자 처리자</h2>
+    <div class="tablewrap"><table>
+      <thead><tr><th>처리자</th><th>목적</th><th>전송 정보</th></tr></thead>
+      <tbody>
+        <tr><td>OpenAI (미국)</td><td>사진 속 무게 판독</td><td>기구 사진</td></tr>
+        <tr><td>Rork / Vercel AI Gateway</td><td>API 중계</td><td>기구 사진(경유)</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2><span class="n">4</span>이용자의 권리</h2>
+    <ul>
+      <li>사진 전송 동의는 첫 스캔 전 고지되며, 동의하지 않으면 스캔 기능을 사용하지 않고 수동 기록만 사용할 수 있습니다.</li>
+      <li>운동 기록은 기기에서 앱을 삭제하면 함께 삭제됩니다.</li>
+      <li>문의: <a class="mail" href="mailto:sr4258@columbia.edu">sr4258@columbia.edu</a></li>
+    </ul>
+
+    <h2><span class="n">5</span>아동의 개인정보</h2>
+    <p>본 앱은 만 14세 미만을 대상으로 하지 않습니다.</p>
+
+    <h2><span class="n">6</span>방침의 변경</h2>
+    <p>중요한 변경이 있는 경우 앱 내 고지합니다.</p>
+  </section>
+
+  <div class="divider"></div>
+
+  <section id="en">
+    <p class="eyebrow">English</p>
+    <p class="lead"><strong>Frameset</strong> (the "app") logs your gym sets by reading weight numbers from photos of gym equipment. This policy explains what information the app processes and how.</p>
+
+    <h2><span class="n">1</span>Information we process</h2>
+    <ul>
+      <li><strong>Equipment photos</strong>: Photos you take or pick from your library are sent to an AI processing service to read the weight. The app asks for explicit consent before your first scan.</li>
+      <li><strong>Workout logs</strong> (exercise, weight, reps, time): stored <strong>on your device only</strong> and never transmitted.</li>
+      <li><strong>Anonymous usage statistics</strong> (optional): feature-usage events such as scan attempts/successes. They contain no personally identifiable information.</li>
+    </ul>
+    <p>We do not collect accounts, names, emails, or location.</p>
+
+    <h2><span class="n">2</span>How photos are handled and retained</h2>
+    <ul>
+      <li>Photos are sent solely for weight reading to <strong>OpenAI (GPT-4o)</strong> via an API proxy (Rork / Vercel AI Gateway).</li>
+      <li><strong>Frameset does not store your photos on any server of its own.</strong></li>
+      <li>OpenAI may retain API inputs for <strong>up to 30 days</strong> for abuse monitoring, after which they are deleted (per OpenAI's API data policy). Photos are not used to train OpenAI models.</li>
+    </ul>
+
+    <h2><span class="n">3</span>Third-party processors</h2>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Processor</th><th>Purpose</th><th>Data sent</th></tr></thead>
+      <tbody>
+        <tr><td>OpenAI (US)</td><td>Reading weights in photos</td><td>Equipment photos</td></tr>
+        <tr><td>Rork / Vercel AI Gateway</td><td>API relay</td><td>Equipment photos (in transit)</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2><span class="n">4</span>Your choices</h2>
+    <ul>
+      <li>Consent is requested before the first scan. If you decline, you can still use manual logging without the camera/AI features.</li>
+      <li>Workout logs are deleted when you delete the app.</li>
+      <li>Contact: <a class="mail" href="mailto:sr4258@columbia.edu">sr4258@columbia.edu</a></li>
+    </ul>
+
+    <h2><span class="n">5</span>Children</h2>
+    <p>This app is not directed at children under 14.</p>
+
+    <h2><span class="n">6</span>Changes</h2>
+    <p>Material changes will be announced in the app.</p>
+  </section>
+
+  <footer>Frameset · sr4258@columbia.edu</footer>
+</div>
+</body>
+</html>
