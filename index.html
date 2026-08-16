@@ -59,7 +59,7 @@
   <header>
     <p class="wm">FRAME<b>SET</b></p>
     <h1>개인정보처리방침<br>Privacy Policy</h1>
-    <p class="updated">최종 수정 / LAST UPDATED · 2026-07-02</p>
+    <p class="updated">최종 수정 / LAST UPDATED · 2026-08-17</p>
     <nav class="langnav">
       <a href="#ko">한국어</a>
       <a href="#en">English</a>
@@ -74,15 +74,15 @@
     <ul>
       <li><strong>기구 사진</strong>: 무게를 읽기 위해 사용자가 촬영하거나 사진 보관함에서 선택한 사진이 AI 처리 서비스로 전송됩니다. 앱은 첫 스캔 전에 명시적 동의를 받습니다.</li>
       <li><strong>운동 기록</strong>(운동 종류·무게·횟수·시각): <strong>기기에만 저장</strong>되며 외부로 전송되지 않습니다.</li>
-      <li><strong>익명 사용 통계</strong>(선택적): 스캔 시도/성공 등 기능 사용 이벤트. 개인 식별 정보를 포함하지 않습니다.</li>
+      <li><strong>익명 사용 통계</strong>(계측이 활성화된 빌드): 스캔 시도/성공 등 기능 사용 이벤트. 사진, 운동 기록, 무게, 횟수, 이름, 이메일은 포함하지 않으며 앱을 다시 실행하면 바뀌는 임시 세션 식별자만 사용합니다.</li>
     </ul>
     <p>계정, 이름, 이메일, 위치 정보는 수집하지 않습니다.</p>
 
     <h2><span class="n">2</span>사진의 처리와 보관</h2>
     <ul>
-      <li>사진은 무게 판독 목적으로만 <strong>OpenAI(GPT-4o)</strong>에 API 프록시(Rork/Vercel AI Gateway)를 경유해 전송됩니다.</li>
-      <li><strong>Frameset은 사진을 자체 서버에 저장하지 않습니다.</strong></li>
-      <li>OpenAI는 오남용 방지 목적으로 API 입력을 <strong>최대 30일간</strong> 보관할 수 있으며 이후 삭제됩니다(OpenAI API 데이터 정책 기준). 사진은 OpenAI 모델 학습에 사용되지 않습니다.</li>
+      <li>사진은 무게 판독 목적으로만 Frameset의 보안 API 중계와 <strong>Rork/Vercel AI Gateway</strong>를 거쳐 <strong>OpenAI</strong>에 전송됩니다.</li>
+      <li><strong>Frameset은 사진을 디스크나 데이터베이스에 저장하지 않습니다.</strong> 중계 서버는 요청 처리 중에만 사진을 전달합니다.</li>
+      <li>OpenAI는 오남용 방지 목적으로 API 입력을 기본 <strong>최대 30일간</strong> 보관할 수 있습니다. 법적 의무가 있거나 서비스·제3자를 보호해야 하는 예외 상황에서는 더 오래 보관될 수 있습니다(OpenAI API 데이터 정책 기준). 사진은 OpenAI 모델 학습에 사용되지 않습니다.</li>
     </ul>
 
     <h2><span class="n">3</span>제3자 처리자</h2>
@@ -90,14 +90,16 @@
       <thead><tr><th>처리자</th><th>목적</th><th>전송 정보</th></tr></thead>
       <tbody>
         <tr><td>OpenAI (미국)</td><td>사진 속 무게 판독</td><td>기구 사진</td></tr>
-        <tr><td>Rork / Vercel AI Gateway</td><td>API 중계</td><td>기구 사진(경유)</td></tr>
+        <tr><td>Frameset API / Rork / Vercel AI Gateway</td><td>보안 API 중계</td><td>기구 사진(경유)</td></tr>
+        <tr><td>TelemetryDeck (활성화된 빌드에 한함)</td><td>앱 기능 사용 통계</td><td>기능 이벤트, 플랫폼, 임시 세션 식별자</td></tr>
       </tbody>
     </table></div>
 
     <h2><span class="n">4</span>이용자의 권리</h2>
     <ul>
       <li>사진 전송 동의는 첫 스캔 전 고지되며, 동의하지 않으면 스캔 기능을 사용하지 않고 수동 기록만 사용할 수 있습니다.</li>
-      <li>운동 기록은 기기에서 앱을 삭제하면 함께 삭제됩니다.</li>
+      <li>설정에서 사진 전송 동의를 철회할 수 있습니다.</li>
+      <li>설정에서 운동 기록·사용자 운동·기구별 수정 기록을 즉시 삭제할 수 있으며, 앱을 삭제해도 함께 삭제됩니다.</li>
       <li>문의: <a class="mail" href="mailto:aresmode98@gmail.com">aresmode98@gmail.com</a></li>
     </ul>
 
@@ -118,15 +120,15 @@
     <ul>
       <li><strong>Equipment photos</strong>: Photos you take or pick from your library are sent to an AI processing service to read the weight. The app asks for explicit consent before your first scan.</li>
       <li><strong>Workout logs</strong> (exercise, weight, reps, time): stored <strong>on your device only</strong> and never transmitted.</li>
-      <li><strong>Anonymous usage statistics</strong> (optional): feature-usage events such as scan attempts/successes. They contain no personally identifiable information.</li>
+      <li><strong>Anonymous usage statistics</strong> (in builds where analytics is enabled): feature events such as scan attempts/successes. They exclude photos, workout logs, weight, reps, names, and emails, and use only a temporary session identifier that changes when the app restarts.</li>
     </ul>
     <p>We do not collect accounts, names, emails, or location.</p>
 
     <h2><span class="n">2</span>How photos are handled and retained</h2>
     <ul>
-      <li>Photos are sent solely for weight reading to <strong>OpenAI (GPT-4o)</strong> via an API proxy (Rork / Vercel AI Gateway).</li>
-      <li><strong>Frameset does not store your photos on any server of its own.</strong></li>
-      <li>OpenAI may retain API inputs for <strong>up to 30 days</strong> for abuse monitoring, after which they are deleted (per OpenAI's API data policy). Photos are not used to train OpenAI models.</li>
+      <li>Photos are sent solely for weight reading through Frameset's secure API relay and the <strong>Rork / Vercel AI Gateway</strong> to <strong>OpenAI</strong>.</li>
+      <li><strong>Frameset does not store photos on disk or in a database.</strong> Its relay processes a photo only for the duration of the request.</li>
+      <li>OpenAI may retain API inputs for abuse monitoring for <strong>up to 30 days by default</strong>. Retention may be longer where legally required or necessary to protect its services or third parties (per OpenAI's API data policy). Photos are not used to train OpenAI models.</li>
     </ul>
 
     <h2><span class="n">3</span>Third-party processors</h2>
@@ -134,14 +136,16 @@
       <thead><tr><th>Processor</th><th>Purpose</th><th>Data sent</th></tr></thead>
       <tbody>
         <tr><td>OpenAI (US)</td><td>Reading weights in photos</td><td>Equipment photos</td></tr>
-        <tr><td>Rork / Vercel AI Gateway</td><td>API relay</td><td>Equipment photos (in transit)</td></tr>
+        <tr><td>Frameset API / Rork / Vercel AI Gateway</td><td>Secure API relay</td><td>Equipment photos (in transit)</td></tr>
+        <tr><td>TelemetryDeck (only in analytics-enabled builds)</td><td>Feature-usage analytics</td><td>Feature events, platform, temporary session ID</td></tr>
       </tbody>
     </table></div>
 
     <h2><span class="n">4</span>Your choices</h2>
     <ul>
       <li>Consent is requested before the first scan. If you decline, you can still use manual logging without the camera/AI features.</li>
-      <li>Workout logs are deleted when you delete the app.</li>
+      <li>You can withdraw photo-transfer consent in Settings.</li>
+      <li>You can immediately delete workout logs, custom exercises, and machine corrections in Settings; deleting the app also removes them.</li>
       <li>Contact: <a class="mail" href="mailto:aresmode98@gmail.com">aresmode98@gmail.com</a></li>
     </ul>
 
