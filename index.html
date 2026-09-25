@@ -8,27 +8,75 @@
 </style>
 </head>
 <body><main class="wrap">
-<header><p class="wm">FRAME<b>SET</b></p><h1>개인정보처리방침<br>Privacy Policy</h1><p class="updated">LAST UPDATED · 2026-09-08</p><nav><a href="#ko">한국어</a><a href="#en">English</a><a href="./terms/">Terms</a><a href="#support">Support</a></nav></header>
+<header><p class="wm">FRAME<b>SET</b></p><h1>개인정보처리방침 / Privacy Policy</h1><p class="updated">LAST UPDATED · 2026-09-26</p><nav><a href="#ko">한국어</a> · <a href="#en">English</a> · <a href="./terms/">Terms</a> · <a href="mailto:aresmode98@gmail.com">Support</a></nav></header>
+<h2 id="ko">한국어</h2>
+<p>Frameset은 헬스 기구 사진에서 운동과 무게를 읽고 세트를 기록하는 앱입니다.</p>
+<h3>1. 처리하는 정보</h3>
+<ul><li><strong>기구 사진</strong>: 사용자가 촬영하거나 선택한 사진을 AI 판독에 사용합니다. 첫 전송 전에 동의를 받습니다.</li>
+<li><strong>운동 기록</strong>(운동, 무게, 단위, 횟수, 시각): 앱의 로컬 저장소에 보관됩니다. Frameset 서버로 전송하지 않으며 Android 클라우드 백업은 비활성화되어 있습니다. 운영체제의 기기 백업에는 포함될 수 있으나 Frameset은 그 백업에 접근하지 않습니다.</li>
+<li><strong>설치 식별자와 앱 무결성 증명</strong>: 앱은 임의 설치 식별자를 기기의 보안 저장소에 만들고, Firebase App Check의 앱 무결성 토큰과 함께 Supabase Edge Function으로 전송합니다. 함수는 식별자를 SHA-256으로 해시한 뒤 Supabase PostgreSQL에서 무료 사용량, 순간 폭주 방지, 전체 일일 AI 호출 횟수 상한에 사용합니다. 원본 IP 주소를 사용량 키로 저장하지 않습니다.</li>
+<li><strong>구매 정보</strong>: Apple App Store 또는 Google Play와 RevenueCat이 상품, 구매 내역, 구독 상태, 익명 RevenueCat App User ID를 처리합니다. Supabase Edge Function은 프리미엄 권한 확인을 위해 해당 익명 ID를 RevenueCat에 조회합니다.</li>
+<li><strong>초대 전용 버디 파일럿(선택)</strong>: 공개 출시 빌드에서는 꺼져 있습니다. 초대된 성인 참가자가 파일럿을 켠 빌드에서 직접 신청할 때만 Supabase가 이메일 인증 계정, 별명, 운동 종류(웨이트·러닝·하이록스), 넓은 활동 지역, 가능 시간, 경험 수준, 성인·안전수칙 동의를 처리합니다. 정확한 주소, 성별, 사진, 연락처 공개 프로필은 받지 않습니다. 차단·신고 시 상대 계정, 사유 코드, 시각을 처리합니다.</li>
+</ul>
+<p>버디 파일럿에 신청하지 않는 한 이름, 이메일, 광고 식별자 또는 위치를 수집하지 않습니다. 앱은 정밀 위치 권한을 요청하지 않습니다.</p>
+<h3>2. 사진 처리와 보관</h3>
+<ul><li>사진은 Supabase Edge Function과 Rork/Vercel AI Gateway를 거쳐 OpenAI로 전송됩니다.</li>
+<li>촬영 사진과 리사이즈된 파생 사진은 전송 중 앱 캐시에 임시 파일로 만들어질 수 있으며, 요청 완료 후 앱이 삭제를 시도합니다. 삭제에 실패한 앱 캐시 경로는 재시도 목록에 남기고 다음 시작 때 다시 삭제를 시도합니다. 비정상 종료나 저장소 장애로 추적되지 않은 캐시는 운영체제가 정리할 때까지 남을 수 있습니다.</li>
+<li>Supabase Edge Function은 사진을 데이터베이스나 영구 파일로 저장하지 않으며 응답 캐시를 금지합니다. 함수 로그와 APM에서도 요청 본문을 기록하지 않습니다.</li>
+<li>OpenAI는 오남용 모니터링을 위해 API 입력을 기본 최대 30일 보관할 수 있고, 법적·보안상 예외에는 더 오래 보관할 수 있습니다. 입력은 기본적으로 모델 학습에 사용되지 않습니다.</li>
+</ul>
+<h3>3. 처리자와 목적</h3>
+<ul><li><strong>OpenAI (미국)</strong>: 사진의 운동·무게 판독</li>
+<li><strong>Supabase</strong>: 암호화된 Edge Function 중계, 해시된 설치별 사용량·폭주 방지 및 전체 일일 호출 카운터; 선택 버디 파일럿의 이메일 OTP 인증, 최소 매칭 프로필, 상호 수락 상태, 차단·신고 기록</li>
+<li><strong>Rork/Vercel AI Gateway</strong>: 암호화된 AI 요청 중계</li>
+<li><strong>Firebase App Check (Google)</strong>: App Attest, DeviceCheck, Play Integrity 기반 앱 무결성 확인</li>
+<li><strong>RevenueCat 및 Apple/Google 스토어</strong>: 상품 표시, 구매, 구독 권한과 구매 내역</li>
+</ul>
+<p>각 처리자의 보관 기간과 법적 의무는 해당 사업자의 정책을 따릅니다. Frameset의 해시된 무료 사용량 카운터는 서비스 남용 방지 및 무료 한도 운영 기간 동안 보관됩니다.</p>
+<h3>4. 선택과 삭제</h3>
+<ul><li>사진 전송에 동의하지 않거나 나중에 철회해도 수동 기록을 사용할 수 있습니다.</li>
+<li>설정에서 운동 기록과 사용자 운동을 삭제할 수 있습니다.</li>
+<li>버디 화면에서 버디 신청·매칭 데이터와 Supabase 인증 계정을 삭제할 수 있습니다. 활성 매칭은 즉시 취소됩니다. 안전 신고 사건의 사유와 시각은 계정 식별자를 제거한 뒤 남용 방지와 법적 의무를 위해 최대 2년 보관할 수 있습니다. 신고가 없는 파일럿 프로필은 사용자가 삭제하거나 파일럿 종료 후 90일 이내 삭제합니다.</li>
+<li>앱을 삭제하면 로컬 기록과 동의 상태가 제거됩니다. 설치 식별자는 Android에서는 제거되며 iOS Keychain에서는 재설치 후에도 남을 수 있습니다. RevenueCat의 법적 구매 기록과 스토어 거래 기록은 각 사업자의 의무에 따라 별도로 보관될 수 있습니다.</li>
+<li>개인정보 문의·삭제 요청: <a href="mailto:aresmode98@gmail.com">aresmode98@gmail.com</a></li>
+</ul>
+<h3>5. 아동 및 변경</h3>
+<p>앱은 만 14세 미만을 대상으로 하지 않습니다. 중요한 방침 변경은 앱 또는 공개 정책 페이지에 알립니다.</p>
+<h2 id="en">English</h2>
+<p>Frameset reads exercises and weights from gym-equipment photos and records workout sets.</p>
+<h3>1. Information processed</h3>
+<ul><li><strong>Equipment photos</strong>: A photo you take or select is used for AI recognition. Consent is requested before the first transfer.</li>
+<li><strong>Workout logs</strong> (exercise, weight, unit, reps, and time): kept in local app storage and not sent to Frameset servers. Android cloud backup is disabled. An operating-system device backup may include local data, but Frameset cannot access that backup.</li>
+<li><strong>Installation identifier and app-integrity proof</strong>: the app creates a random installation ID in secure device storage and sends it with a Firebase App Check integrity token to a Supabase Edge Function. The function SHA-256 hashes the identifier before Supabase PostgreSQL uses it for free-use, burst, and global daily dispatched-call counters. Raw IP addresses are not stored as quota keys.</li>
+<li><strong>Purchase information</strong>: Apple App Store or Google Play and RevenueCat process products, purchase history, subscription status, and an anonymous RevenueCat App User ID. The Supabase Edge Function queries RevenueCat with that anonymous ID to verify Premium entitlement.</li>
+<li><strong>Invite-only buddy pilot (optional)</strong>: this is off in the public release build. Only when an invited adult applies in a pilot-enabled build, Supabase processes an email-auth account, alias, activity (weights, running, or HYROX), broad area, availability, experience level, and adult/safety acknowledgements. We do not request an exact address, gender, photo, or public contact profile. Blocks and reports include the other account, a reason code, and time.</li>
+</ul>
+<p>Unless you apply to the buddy pilot, we do not collect names, email addresses, advertising identifiers, or location. The app does not request precise-location permission.</p>
+<h3>2. Photo handling and retention</h3>
+<ul><li>Photos travel through a Supabase Edge Function and the Rork/Vercel AI Gateway to OpenAI.</li>
+<li>Captured and resized derivative photos may briefly exist in the app cache during transfer. The app attempts deletion when the request finishes. Failed tracked deletions are retried on a later launch. An untracked cache file after abnormal termination or a storage failure may remain until the operating system cleans it.</li>
+<li>The Supabase Edge Function does not persist photos to a database or permanent file and prohibits response caching. Function logs and APM must not record request bodies.</li>
+<li>OpenAI may retain API inputs for abuse monitoring for up to 30 days by default, with longer legal or security exceptions. API inputs are not used for model training by default.</li>
+</ul>
+<h3>3. Processors and purposes</h3>
+<ul><li><strong>OpenAI (US)</strong>: exercise and weight recognition from the photo</li>
+<li><strong>Supabase</strong>: encrypted Edge Function relay; hashed per-install free-use and burst counters; global daily dispatched-call counter; and, for the optional buddy pilot, email OTP authentication, minimum matching profiles, mutual acceptance, blocks, and reports</li>
+<li><strong>Rork/Vercel AI Gateway</strong>: encrypted AI request relay</li>
+<li><strong>Firebase App Check (Google)</strong>: app-integrity verification using App Attest, DeviceCheck, and Play Integrity</li>
+<li><strong>RevenueCat and Apple/Google stores</strong>: products, purchases, subscription entitlement, and purchase history</li>
+</ul>
+<p>Each processor follows its own retention and legal obligations. Frameset retains the hashed free-use counter while needed to operate the free limit and prevent abuse.</p>
+<h3>4. Choices and deletion</h3>
+<ul><li>You may decline or later withdraw photo-transfer consent and continue manual logging.</li>
+<li>Settings lets you delete workout logs and custom exercises.</li>
+<li>The buddy screen lets you delete the buddy application, match data, and Supabase authentication account; an active match is cancelled immediately. A safety incident's reason and time may be retained for up to two years after account identifiers are removed, for abuse prevention and legal obligations. Pilot profiles without a report are deleted on request or within 90 days after the pilot closes.</li>
+<li>Uninstalling removes local logs and consent state. The installation ID is removed on Android but may survive reinstallation in the iOS Keychain. RevenueCat and store transaction records may be retained separately to meet their legal obligations.</li>
+<li>Privacy and deletion requests: <a href="mailto:aresmode98@gmail.com">aresmode98@gmail.com</a></li>
+</ul>
+<h3>5. Children and changes</h3>
+<p>The app is not directed to children under 14. Material changes will be announced in the app or on the public policy page.</p>
+<h2 id="support">지원 / Support</h2>
+<p>기술 지원, 결제, 개인정보 문의 / Technical support, billing, and privacy inquiries: <strong><a href="mailto:aresmode98@gmail.com">aresmode98@gmail.com</a></strong></p>
 
-<section id="ko"><p class="eyebrow">한국어</p><p class="lead"><strong>Frameset</strong>은 헬스 기구 사진에서 운동과 무게를 읽고 세트를 기록하는 앱입니다.</p>
-<h2><span>1.</span> 처리하는 정보</h2><ul>
-<li><strong>기구 사진:</strong> 촬영하거나 선택한 사진을 AI 판독에 사용하며 첫 전송 전에 동의를 받습니다.</li>
-<li><strong>운동 기록:</strong> 운동, 무게, 단위, 횟수와 시각은 앱 로컬 저장소에 보관되고 Frameset 서버로 전송되지 않습니다. Android 클라우드 백업은 비활성화되어 있습니다. 운영체제 기기 백업에는 포함될 수 있으나 Frameset은 접근할 수 없습니다.</li>
-<li><strong>설치 식별자와 앱 무결성:</strong> 보안 저장소의 임의 설치 ID와 Firebase App Check 토큰을 API로 전송합니다. API는 ID를 SHA-256 해시한 뒤 Upstash의 무료 사용량·순간 폭주 카운터에 사용하며 원본 IP를 할당량 키로 저장하지 않습니다.</li>
-<li><strong>구매 정보:</strong> Apple/Google 스토어와 RevenueCat이 상품, 구매 내역, 구독 상태와 익명 App User ID를 처리합니다. API는 Premium 권한 확인을 위해 이 ID를 RevenueCat에 조회합니다.</li>
-<li><strong>외부 사용 통계:</strong> v1은 운동 활동에서 파생된 분석 이벤트를 외부 분석 서비스에 전송하지 않습니다.</li></ul><p>계정, 이름, 이메일, 광고 식별자 또는 위치를 수집하지 않습니다.</p>
-<h2><span>2.</span> 사진 처리와 보관</h2><ul><li>사진은 Frameset HTTPS API와 Rork/Vercel AI Gateway를 거쳐 OpenAI로 전송됩니다.</li><li>촬영·리사이즈 파일은 전송 중 앱 캐시에 잠시 생길 수 있으며 요청 후 삭제합니다. 비정상 종료 시 운영체제가 정리할 때까지 남을 수 있습니다.</li><li>Frameset API는 사진을 데이터베이스나 영구 파일에 저장하지 않고 응답 캐시를 금지합니다.</li><li>OpenAI는 오남용 모니터링을 위해 입력을 기본 최대 30일 보관할 수 있으며 법적·보안 예외에는 더 길 수 있습니다. 입력은 기본적으로 모델 학습에 사용되지 않습니다.</li></ul>
-<h2><span>3.</span> 처리자</h2><p>OpenAI(사진 판독), Rork/Vercel 및 Frameset 호스팅(API 중계), Firebase App Check(앱 무결성), Upstash(해시 사용량 카운터), RevenueCat 및 Apple/Google 스토어(결제·권한)를 사용합니다. 각 처리자는 자체 보관·법적 의무를 따릅니다.</p>
-<h2><span>4.</span> 선택과 삭제</h2><ul><li>사진 동의를 거절·철회해도 수동 기록을 쓸 수 있습니다.</li><li>설정에서 운동 기록과 사용자 운동을 삭제할 수 있습니다.</li><li>앱 삭제 시 로컬 기록과 동의가 제거됩니다. 설치 ID는 Android에서는 제거되며 iOS Keychain에서는 재설치 후 남을 수 있습니다. 스토어·RevenueCat 거래 기록은 법적 의무에 따라 별도 보관될 수 있습니다.</li></ul>
-<h2><span>5.</span> 아동과 변경</h2><p>만 14세 미만을 대상으로 하지 않습니다. 중요한 변경은 앱 또는 이 페이지에 알립니다.</p></section>
-
-<div class="divider"></div><section id="en"><p class="eyebrow">English</p><p class="lead"><strong>Frameset</strong> reads exercises and weights from gym-equipment photos and records workout sets.</p>
-<h2><span>1.</span> Information processed</h2><ul><li><strong>Equipment photos:</strong> a photo you take or select is used for AI recognition after consent.</li><li><strong>Workout logs:</strong> exercise, weight, unit, reps, and time remain in local app storage and are not sent to Frameset servers. Android cloud backup is disabled. OS device backup may include local data, but Frameset cannot access it.</li><li><strong>Installation ID and integrity:</strong> a random secure-storage ID and Firebase App Check token are sent to the API. The API SHA-256 hashes the ID before Upstash uses it for free-use and burst counters. Raw IP is not stored as the quota key.</li><li><strong>Purchases:</strong> Apple/Google stores and RevenueCat process products, purchase history, subscription state, and an anonymous App User ID used by the API to verify Premium.</li><li><strong>External usage analytics:</strong> v1 does not send workout-derived analytics events to an external analytics provider.</li></ul><p>We do not collect accounts, names, email addresses, advertising IDs, or location.</p>
-<h2><span>2.</span> Photo handling and retention</h2><ul><li>Photos travel through the Frameset HTTPS API and Rork/Vercel AI Gateway to OpenAI.</li><li>Captured or resized files may briefly exist in app cache and are deleted after the request. After abnormal termination they may remain until OS cleanup.</li><li>The Frameset API does not persist photos and prohibits response caching.</li><li>OpenAI may retain API input for abuse monitoring for up to 30 days by default, with longer legal/security exceptions. API input is not used for model training by default.</li></ul>
-<h2><span>3.</span> Processors</h2><p>OpenAI (recognition), Rork/Vercel and Frameset hosting (relay), Firebase App Check (integrity), Upstash (hashed counters), and RevenueCat and Apple/Google stores (purchases) are used. Each processor follows its own retention and legal obligations.</p>
-<h2><span>4.</span> Choices and deletion</h2><ul><li>You can decline or withdraw photo consent and continue manual logging.</li><li>Settings lets you delete workout logs and custom exercises.</li><li>Uninstalling removes local logs and consent. The installation ID is removed on Android but may survive reinstall in iOS Keychain. Store and RevenueCat records may remain for legal obligations.</li></ul>
-<h2><span>5.</span> Children and changes</h2><p>Not directed to children under 14. Material changes will be announced in the app or on this page.</p></section>
-
-<section id="support"><p class="eyebrow">Support</p><div class="notice"><p class="lead"><strong>기술 지원·결제·개인정보 문의<br>Technical support, billing, and privacy</strong></p><p><a href="mailto:aresmode98@gmail.com">aresmode98@gmail.com</a></p></div></section>
-<footer>Frameset · <a href="./terms/">Terms of Use</a> · aresmode98@gmail.com</footer>
+<footer>Frameset · aresmode98@gmail.com</footer>
 </main></body></html>
